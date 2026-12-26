@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>SupportCliff — Offline AWS Support Jan 1, 2027 Calculator &amp; 60-Day Promo Checker</title>
+  <meta name="description" content="AWS Developer, Business &amp; Enterprise On-Ramp end Jan 1, 2027 (GovCloud US excluded); 60-day promo closes Dec 31 12:00 UTC. Model Business Support+ multi-account costs &amp; eligibility offline.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/support-cliff/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SupportCliff — Offline AWS Support Jan 1, 2027 Calculator &amp; 60-Day Promo Checker">
+  <meta property="og:description" content="AWS Developer, Business &amp; Enterprise On-Ramp end Jan 1, 2027 (GovCloud US excluded); 60-day promo closes Dec 31 12:00 UTC. Model Business Support+ multi-account costs &amp; eligibility offline.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/support-cliff/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/support-cliff/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SupportCliff — Offline AWS Support Jan 1, 2027 Calculator &amp; 60-Day Promo Checker">
+  <meta name="twitter:description" content="AWS Developer, Business &amp; Enterprise On-Ramp end Jan 1, 2027 (GovCloud US excluded); 60-day promo closes Dec 31 12:00 UTC. Model Business Support+ multi-account costs &amp; eligibility offline.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/support-cliff/assets/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "SupportCliff", "applicationCategory": "FinanceApplication", "operatingSystem": "Web Browser (100% Offline)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "100% offline AWS Jan 1, 2027 support sunset calculator comparing legacy Developer vs Business Support+ list prices, multi-account $29 floors, and 60-day promo eligibility (deadline Dec 31, 2026 12:00 UTC)."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do all AWS Developer Support accounts triple in price under Business Support+?", "acceptedAnswer": {"@type": "Answer", "text": "No. Based on published list prices, Business Support+ is $29/mo minimum or 9% on the first $10K (then 7%, 5%, 3%), while legacy Developer is $29/mo or 3%. Accounts under ~$322/mo still pay the $29/mo floor (1x), a $500/mo account moves from $29 to $45 (1.55x), and 3x only applies where both plans are in percentage billing (such as $2,000, $5,000, or $10,000/mo)."}}, {"@type": "Question", "name": "What happens if an account does nothing before Jan 1, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Per AWS FAQ, Developer customers must actively opt in to Business Support+ or accept a downgrade to Basic Support. Official Business Support docs do not state a default fallback plan if no action is taken. Enterprise On-Ramp upgrades automatically to Enterprise Support ($5,000/mo min) at renewal or in 2026 batches with 1-month email notice. GovCloud (US) keeps legacy plans."}}, {"@type": "Question", "name": "Who qualifies for the AWS 60-day Business Support+ promo?", "acceptedAnswer": {"@type": "Answer", "text": "Direct-billed AWS Basic or Developer accounts (not via Partner/Reseller/Solution Provider and not currently on Business, Business Support+, Enterprise On-Ramp, or Enterprise) applying before Dec 31, 2026 12:00 UTC. Limit one account per customer; refunds may take up to 90 days after invoice payment."}}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge danger">60-Day Promo Cutoff: Dec 31, 2026 12:00 UTC</span>
+        <span class="badge danger">Legacy Plans End: Jan 1, 2027 (GovCloud US Exempt)</span>
+        <span class="badge ok">100% Offline • CSP connect-src 'none'</span>
+        <span class="badge">Zero Upload • No Affiliate Links</span>
+      </div>
+      <h1>SupportCliff: Offline AWS Support Jan 1, 2027 Cost Modeler &amp; 60-Day Promo Eligibility Checker</h1>
+      <p class="lead">
+        AWS Developer Support, Business Support, and Enterprise On-Ramp end on <strong>Jan 1, 2027</strong> (excluding GovCloud US).
+        Model per-account Business Support+ list prices (<code>$29/mo</code> minimum or 9% / 7% / 5% / 3%), catch multi-account <code>$29</code> floor traps (e.g., 20 sub-<code>$322</code> accounts = <code>$580/mo</code>), and check <strong>60-day promo eligibility</strong> before <strong>Dec 31, 2026 12:00 UTC</strong> — 100% in your browser.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Single-Account List-Price &amp; 60-Day Promo Checker</h2>
+      <div class="grid">
+        <div>
+          <label for="single-spend">Monthly AWS Spend (USD)</label>
+          <input id="single-spend" type="number" min="0" step="50" value="2000">
+        </div>
+        <div>
+          <label for="single-plan">Current Support Plan</label>
+          <select id="single-plan">
+            <option value="developer" selected>Legacy Developer ($29 or 3%)</option>
+            <option value="basic">Basic ($0)</option>
+            <option value="business">Legacy Business</option>
+            <option value="enterprise_on_ramp">Enterprise On-Ramp</option>
+          </select>
+        </div>
+        <div>
+          <label for="single-billing">Billing Relationship</label>
+          <select id="single-billing">
+            <option value="direct" selected>Direct to AWS</option>
+            <option value="reseller">Partner / Reseller / Solution Provider</option>
+          </select>
+        </div>
+        <div>
+          <label for="single-partition">AWS Partition</label>
+          <select id="single-partition">
+            <option value="commercial" selected>Commercial AWS</option>
+            <option value="govcloud_us">AWS GovCloud (US) — Exempt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="small">Legacy Developer (List Price)</div><div id="out-dev" class="stat">$60.00/mo</div></div>
+        <div class="card"><div class="small">Business Support+ (List Price)</div><div id="out-bsplus" class="stat warn">$180.00/mo</div></div>
+        <div class="card"><div class="small">List-Price Multiplier vs Dev</div><div id="out-ratio" class="stat danger">3.00x</div></div>
+      </div>
+      <div class="notice"><strong>60-Day Promo Status:</strong> <span id="out-promo"></span></div>
+      <div class="notice"><strong>Jan 1, 2027 Transition Rule:</strong> <span id="out-note"></span></div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>2. Multi-Account AWS Organization Matrix (Local CSV / Paste Only)</h2>
+      <p class="small">Paste account spend CSV (<code>account_name,account_id,current_plan,monthly_spend_usd,partition,billing_type</code>). Calculations use published AWS list prices only.</p>
+      <textarea id="org-csv" placeholder="account_name,account_id,current_plan,monthly_spend_usd,partition,billing_type"></textarea>
+      <div class="btn-row">
+        <button id="btn-sample" type="button">Load Realistic Multi-Account Sample</button>
+        <button id="btn-calc-org" type="button" class="secondary">Calculate Organization Impact</button>
+        <button id="btn-dl-json" type="button" class="secondary">Download JSON (Free)</button>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="small">Accounts Audited</div><div id="org-count" class="stat">0</div></div>
+        <div class="card"><div class="small">Commercial Business Support+ / mo</div><div id="org-bsplus" class="stat warn">$0.00</div></div>
+        <div class="card"><div class="small">Sub-$322 Accounts Hitting $29 Floor</div><div id="org-floor" class="stat danger">0 ($0)</div></div>
+        <div class="card"><div class="small">Promo-Eligible Accounts (1/Customer)</div><div id="org-promo" class="stat ok">0</div></div>
+      </div>
+
+      <div class="pro-box">
+        <h3>SupportCliff Pro Offline Edition ($24 One-Time)</h3>
+        <p id="pro-status" class="small"></p>
+        <div class="btn-row">
+          <input id="pro-code" type="text" placeholder="Unlock code: SCLIF-PRO-XXXX" aria-label="Pro unlock code" style="max-width:250px;">
+          <button id="btn-unlock" type="button" class="secondary">Unlock Pro</button>
+          <button id="btn-dl-csv" type="button" class="pro-btn" data-pro-only="1" disabled>Export FinOps CSV (Pro)</button>
+          <button id="btn-dl-md" type="button" class="pro-btn" data-pro-only="1" disabled>Export Cutover Brief .md (Pro)</button>
+          <button id="btn-dl-ics" type="button" class="pro-btn" data-pro-only="1" disabled>Download Deadlines .ics (Pro)</button>
+          <a class="btn secondary" href="https://soldevtools.sell.app" target="_blank" rel="noopener noreferrer">Get Standalone Pro ZIP ($24)</a>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Plan</th>
+              <th>Monthly Spend</th>
+              <th>Business Support+ (List)</th>
+              <th>60-Day Promo</th>
+              <th>Jan 1, 2027 Rule</th>
+            </tr>
+          </thead>
+          <tbody id="org-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>3. Verified Reference Table &amp; Inventory CLI Note</h2>
+      <p class="small">Published list-price examples (Developer vs Business Support+): <code>$500/mo</code> → <code>$29</code> vs <code>$45</code>; <code>$2,000/mo</code> → <code>$60</code> vs <code>$180</code>; <code>$5,000/mo</code> → <code>$150</code> vs <code>$450</code>; <code>$10,000/mo</code> → <code>$300</code> vs <code>$900</code>. Below ~<code>$322/mo</code>, Business Support+ stays at the <code>$29/mo</code> minimum (20 accounts = <code>$580/mo</code>).</p>
+      <details>
+        <summary>Can I use aws support describe-severity-levels to audit my accounts?</summary>
+        <p class="small">You can use <code>aws support describe-severity-levels</code> as an inventory helper, but note that its tier-mapping technique comes from a 2021 AWS article predating Business Support+ — do not treat it as an officially guaranteed current plan detector.</p>
+      </details>
+      <details>
+        <summary>Why is Enterprise On-Ramp handled differently from Developer and Business?</summary>
+        <p class="small">AWS states Enterprise On-Ramp accounts automatically upgrade to Enterprise Support (<code>$5,000/mo</code> minimum) at renewal or in 2026 batches with 1-month email notice (no manual opt-in). Developer customers must actively opt in to Business Support+ or drop to Basic Support. Official Business Support docs do not specify a default fallback plan if no action is taken.</p>
+      </details>
+    </section>
+
+    <footer>
+      SupportCliff · Independent offline FinOps utility, not affiliated with Amazon Web Services, Inc. All figures based on published AWS list prices. Zero external CDNs, zero uploads, zero affiliate links.
+    </footer>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
